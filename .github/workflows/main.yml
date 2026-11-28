@@ -1,0 +1,19 @@
+name: CI Docker Build & Validate
+
+on: [push]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate project files
+        run: |
+          test -f app/index.html
+          test -f docker/Dockerfile
+          echo "Files validated successfully!"
+
+      - name: Build Docker image
+        run: docker build -f docker/Dockerfile -t bsit-lab07-app:test .
